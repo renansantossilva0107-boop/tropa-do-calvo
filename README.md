@@ -2,6 +2,8 @@
 
 Site da Tropa do Calvo no estilo "computador velho": área de trabalho retrô com janelas, menu Iniciar, FUUUU.exe, Seletiva.exe, os mais pika de cada jogo e o Koba passeando.
 
+**No ar:** https://renansantossilva0107-boop.github.io/tropa-do-calvo/
+
 ## Como abrir
 É um arquivo só: dê dois cliques em `index.html`.
 
