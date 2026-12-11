@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#008080">
+<title>Tropa do Calvo — TropaOS 98</title>
+<meta name="description" content="Tropa do Calvo: comunidade, gameplay e resenha sem pausa. Liga o TropaOS e cola com a gente.">
+<meta property="og:type" content="website"><meta property="og:title" content="Tropa do Calvo — TropaOS 98"><meta property="og:description" content="Gameplay, resenha e aquela energia de quem fecha junto. Cola no Discord!"><meta property="og:locale" content="pt_BR"><meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23c0c0c0'/%3E%3Crect x='2' y='2' width='28' height='28' fill='%23000080'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Tahoma,Arial' font-weight='700' font-size='14' fill='%23fff'%3ETC%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#008080;--face:#c0c0c0;--hi:#ffffff;--lo:#808080;--dk:#000000;--navy:#000080;--blue:#1084d0;--ui:Tahoma,Verdana,'Segoe UI',system-ui,sans-serif;--mono:'Courier New',Courier,monospace;--pix:'VT323',var(--mono)}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font:13px/1.45 var(--ui);color:#000;background:var(--teal)}
+a{color:#0000ee}
+button{font:inherit;color:inherit}
+:focus-visible{outline:1px dotted #000;outline-offset:-4px}
+.raised{background:var(--face);border:2px solid;border-color:var(--hi) var(--dk) var(--dk) var(--hi);box-shadow:inset -1px -1px 0 var(--lo),inset 1px 1px 0 #dfdfdf}
+.sunken{border:2px solid;border-color:var(--lo) var(--hi) var(--hi) var(--lo);box-shadow:inset 1px 1px 0 var(--dk)}
+.b98{background:var(--face);border:2px solid;border-color:var(--hi) var(--dk) var(--dk) var(--hi);box-shadow:inset -1px -1px 0 var(--lo),inset 1px 1px 0 #dfdfdf;padding:5px 14px;min-width:78px;cursor:pointer;text-decoration:none;color:#000;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.b98:active,.b98.on{border-color:var(--dk) var(--hi) var(--hi) var(--dk);box-shadow:inset 1px 1px 0 var(--lo)}
+.b98:disabled{color:var(--lo);text-shadow:1px 1px 0 var(--hi);cursor:default}
+.b98.big{font-weight:700;padding:9px 16px}
+
+/* Sem JS: os programas aparecem como página comum */
+#programas{max-width:720px;margin:0 auto;padding:20px}
+#programas>article{background:var(--face);margin:0 0 16px;padding:16px;border:2px solid;border-color:var(--hi) var(--dk) var(--dk) var(--hi)}
+#programas>article>h2{margin:-16px -16px 12px;padding:4px 8px;font-size:13px;color:#fff;background:linear-gradient(90deg,var(--navy),var(--blue))}
+.js #programas{display:none}
+.desk,.taskbar,.boot,.off,.menu{display:none}
+.js .desk{display:block}.js .taskbar{display:flex}
+
+/* Área de trabalho */
+.desk{position:fixed;inset:0 0 38px 0;overflow:hidden;user-select:none;-webkit-user-select:none}
+.wall{position:absolute;right:28px;bottom:20px;text-align:right;color:#ffffff38;font:72px/.85 var(--pix);pointer-events:none}
+.wall small{display:block;font-size:26px}
+.icons{position:absolute;top:10px;left:8px;bottom:10px;display:flex;flex-direction:column;flex-wrap:wrap;align-content:flex-start;gap:4px}
+.icon{width:84px;padding:6px 2px;background:none;border:1px solid transparent;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;font-size:12px;text-decoration:none}
+.icon .g{font-size:34px;line-height:1;filter:drop-shadow(1px 1px 0 #0006)}
+.icon .l{padding:0 3px;text-shadow:1px 1px 0 #0008;word-break:break-word}
+.icon:hover .l,.icon:focus-visible .l{background:var(--navy);color:#fff;text-shadow:none}
+.icon:focus-visible{outline:1px dotted #fff;outline-offset:0}
+
+/* Janelas */
+.win{position:absolute;display:flex;flex-direction:column;min-width:240px;max-width:calc(100vw - 16px);max-height:calc(100% - 8px);padding:3px}
+.win:focus{outline:none}
+.tbar{display:flex;align-items:center;gap:4px;padding:3px 3px 3px 5px;color:#d8d8d8;background:linear-gradient(90deg,#808080,#b5b5b5);font-weight:700;cursor:default;touch-action:none}
+.win.active .tbar{color:#fff;background:linear-gradient(90deg,var(--navy),var(--blue))}
+.tbar .ti{font-size:14px}.tbar .tt{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tbtn{width:20px;height:18px;padding:0;font:700 11px/1 var(--ui);display:grid;place-items:center;background:var(--face);color:#000;border:2px solid;border-color:var(--hi) var(--dk) var(--dk) var(--hi);cursor:pointer}
+.tbtn:active{border-color:var(--dk) var(--hi) var(--hi) var(--dk)}
+.tbtn.x{margin-left:2px}
+.wbody{flex:1;overflow:auto;padding:10px;min-height:0}
+.win.max{left:0!important;top:0!important;width:100%!important;height:100%!important;max-width:none;max-height:none}
+.win.min{display:none}
+.mbar{display:flex;gap:2px;padding:1px 0 3px}.mbar span{padding:1px 7px}.mbar span:first-letter{text-decoration:underline}
+.status{margin-top:8px;padding:2px 6px;font-size:12px;color:#000;min-height:22px}
+.win article>h2{display:none}
+
+/* Barra de tarefas */
+.taskbar{position:fixed;left:0;right:0;bottom:0;height:38px;padding:4px 3px;gap:4px;align-items:center;z-index:9000;background:var(--face);border-top:2px solid var(--hi);box-shadow:inset 0 1px 0 #dfdfdf}
+.startb{font-weight:700;min-width:0;padding:3px 8px}
+.logo{display:inline-grid;place-items:center;width:20px;height:18px;background:var(--navy);color:#fff;font:700 9px var(--ui);border:1px solid #fff}
+.tasks{flex:1;display:flex;gap:3px;overflow:hidden;min-width:0}
+.task{min-width:0;max-width:170px;flex:1;justify-content:flex-start;padding:3px 8px;white-space:nowrap;overflow:hidden}
+.task span{overflow:hidden;text-overflow:ellipsis}
+.tray{display:flex;align-items:center;gap:6px;padding:2px 8px;height:100%;font-size:12px}
+.tray button{background:none;border:0;padding:0;cursor:pointer;font-size:15px}
+.menu{position:fixed;left:3px;bottom:36px;z-index:9500;width:240px}
+.js .menu.open{display:flex}
+.menu .side{width:30px;background:linear-gradient(0deg,var(--navy),var(--blue));color:#c0c0c0;font:700 18px var(--ui);writing-mode:vertical-rl;transform:rotate(180deg);padding:8px 4px;white-space:nowrap}
+.menu .side b{color:#fff}
+.menu ul{list-style:none;margin:0;padding:2px;flex:1}
+.menu li button,.menu li a{width:100%;display:flex;align-items:center;gap:10px;padding:6px 8px;background:none;border:0;text-align:left;cursor:pointer;color:#000;text-decoration:none}
+.menu li button:hover,.menu li a:hover,.menu li button:focus-visible,.menu li a:focus-visible{background:var(--navy);color:#fff}
+.menu .g{font-size:20px;width:24px;text-align:center}
+.menu hr{border:0;border-top:1px solid var(--lo);border-bottom:1px solid var(--hi);margin:3px 2px}
+
+/* Programas */
+.note{background:#fff;padding:12px 14px;font:14px/1.6 var(--mono);color:#000}
+.note h1{font:48px/.9 var(--pix);margin:0 0 4px}
+.note .sub{font:26px/1 var(--pix);color:var(--navy);margin:0 0 12px}
+.note p{margin:0 0 10px}
+.note .lei{border-left:4px solid var(--navy);padding-left:10px;font-weight:700}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.tip{font-size:12px;color:#333;margin-top:10px}
+.list{background:#fff;width:100%;border-collapse:collapse;font-size:13px}
+.list th{position:sticky;top:0;text-align:left;font-weight:400;padding:3px 8px;background:var(--face);border:2px solid;border-color:var(--hi) var(--dk) var(--dk) var(--hi)}
+.list td{padding:5px 8px;cursor:pointer;white-space:nowrap}
+.list tr:hover td{background:#e8e8ff}
+.list tr.sel td{background:var(--navy);color:#fff}
+.list .crown{width:26px}
+.folder{background:#fff;display:flex;flex-wrap:wrap;gap:6px;padding:10px;align-content:flex-start;min-height:150px}
+.folder .icon{color:#000;width:92px}
+.folder .icon .l{text-shadow:none}
+.props{display:grid;grid-template-columns:70px 1fr;gap:8px 12px;align-items:center}
+.props .big{font-size:44px;text-align:center}
+.props dt{color:#333}.props dd{margin:0;font-weight:700}
+.props hr{grid-column:1/-1;width:100%;border:0;border-top:1px solid var(--lo);border-bottom:1px solid var(--hi);margin:2px 0}
+.fuuu-box{text-align:center;padding:6px 4px}
+.fuuu-text{font:56px/1 var(--pix);color:#b00000;min-height:70px;display:grid;place-items:center;word-break:break-all}
+.prog{height:24px;padding:3px;background:#fff;margin:12px 0}
+.prog i{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,var(--navy) 0 10px,transparent 10px 12px)}
+.shake{animation:shake .12s infinite}@keyframes shake{25%{transform:translate(-2px,1px)}50%{transform:translate(2px,-1px)}75%{transform:translate(-1px,-2px)}}
+.fuuu-btn{width:100%;touch-action:none;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+.wiz{display:flex;gap:12px;min-height:220px}
+.wiz .art{width:110px;flex:none;background:linear-gradient(180deg,var(--navy),var(--teal));display:grid;place-items:center;font-size:52px}
+.wiz .pane{flex:1;display:flex;flex-direction:column}
+.wiz h3{margin:0 0 8px;font-size:15px}
+.wiz label{display:flex;gap:8px;align-items:flex-start;padding:4px 0;cursor:pointer}
+.wiz .nav{display:flex;justify-content:flex-end;gap:6px;margin-top:auto;padding-top:12px;border-top:1px solid var(--lo)}
+.viewer{background:#fff;text-align:center;padding:18px}
+.viewer .pic{font-size:110px;line-height:1.1}
+.msg{display:flex;gap:14px;align-items:flex-start;padding:6px 4px 2px}
+.msg .mi{font-size:34px;line-height:1}
+.msg-actions{display:flex;justify-content:center;gap:8px;margin-top:14px}
+
+/* Koba, efeitos */
+.pet{position:absolute;bottom:4px;left:-80px;font-size:52px;line-height:1;background:none;border:0;padding:0;cursor:pointer;z-index:8000;filter:drop-shadow(2px 3px 0 #0005)}
+.pet span{display:inline-block}
+.pet.walk span{animation:hop .45s infinite}@keyframes hop{50%{translate:0 -6px;rotate:6deg}}
+.pop{position:fixed;z-index:9900;pointer-events:none;font:40px/1 var(--pix);color:#ff0;text-shadow:2px 2px 0 #000,-1px -1px 0 #000;white-space:nowrap;translate:-50% -50%}
+.confetti{position:fixed;z-index:9900;width:8px;height:8px;pointer-events:none}
+
+/* Boot / desligar */
+.boot,.off{position:fixed;inset:0;z-index:9999;background:#000;color:#c0c0c0;font:22px/1.25 var(--pix);padding:24px;cursor:pointer}
+.js .boot.on{display:block}
+.boot .ok{color:#5f5}.boot .no{color:#f55}
+.boot .skip{position:absolute;bottom:20px;left:24px;color:#777;font-size:18px}
+.off{place-items:center;text-align:center;color:#ff8c00;font-size:34px}
+.js .off.on{display:grid}
+.off small{display:block;color:#888;font-size:20px;margin-top:16px}
+
+/* Celular */
+@media(max-width:700px){
+ .icons{position:absolute;inset:0;overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));grid-auto-rows:max-content;padding:12px 8px}
+ .icon{width:auto}
+ .wall{font-size:48px}.wall small{font-size:20px}
+ .win{left:4px!important;top:4px!important;width:calc(100% - 8px)!important;height:calc(100% - 8px)!important;max-width:none}
+ .tbtn.mx{display:none}
+ .task{max-width:110px}
+ .tray .clock{display:none}
+ .wiz .art{display:none}
+}
+@media(prefers-reduced-motion:reduce){.shake,.pet.walk span{animation:none}}
+</style></head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+
+<div class="boot" id="boot"><div id="bootText"></div><div class="skip">clique ou aperte qualquer tecla pra pular</div></div>
+<div class="off" id="off"><div>Agora é seguro desligar o computador.<small>Mentira. A Tropa nunca desliga. Clique pra voltar.</small></div></div>
+
+<div class="desk" id="desk">
+ <div class="wall" aria-hidden="true">TROPA<br>DO CALVO<small>TropaOS 98</small></div>
+ <nav class="icons" id="icons" aria-label="Ícones da área de trabalho"></nav>
+ <button class="pet" id="pet" type="button" aria-label="Koba, o macaco. Pega ele!" tabindex="-1" hidden><span>🐒</span></button>
+</div>
+
+<div class="menu raised" id="startMenu" aria-label="Menu Iniciar"><div class="side"><b>Tropa</b>OS 98</div><ul id="startList"></ul></div>
+<div class="taskbar" id="taskbar">
+ <button class="b98 startb" id="startBtn" type="button" aria-expanded="false" aria-controls="startMenu"><span class="logo">TC</span> Iniciar</button>
+ <div class="tasks" id="tasks"></div>
+ <div class="tray sunken"><button type="button" id="sound" aria-label="Desligar sons">🔊</button><span class="clock" id="clock">00:00</span></div>
+</div>
+
+<!-- Conteúdo de cada programa. Sem JS, vira uma página comum. -->
+<main id="programas">
+
+<article data-app="leiame" data-title="Leia-me.txt - Bloco de notas" data-label="Leia-me.txt" data-icon="📝" data-w="520" data-h="440">
+ <h2>Leia-me.txt</h2>
+ <div class="mbar" aria-hidden="true"><span>Arquivo</span><span>Editar</span><span>Ajuda</span></div>
+ <div class="note sunken">
+  <h1>TROPA DO CALVO</h1>
+  <p class="sub">A informação que chega: tem vaga na Tropa.</p>
+  <p><b>Calvo na cabeça. Tropa no coração.</b></p>
+  <p>Gameplay, resenha e aquela energia de quem fecha junto. Aqui ninguém precisa de cabelo pra fazer história.</p>
+  <p>Um ponto de encontro pra quem curte jogar, trocar ideia e rir alto. Sem caô, sem toxicidade, resenha sem julgamento.</p>
+  <div class="actions"><a class="b98 big" href="https://discord.gg/4CBxEFC8m" target="_blank" rel="noreferrer">💬 Entrar no Discord</a><button class="b98" type="button" data-open="seletiva">🧪 Fazer a seletiva</button></div>
+  <p class="tip">Dica: abre os ícones da área de trabalho. Tem coisa escondida.</p>
+ </div>
+</article>
+
+<article data-app="maispika" data-title="C:\Tropa\Mais pika" data-label="Mais pika" data-icon="🏆" data-w="470" data-h="370">
+ <h2>Os mais pika de cada jogo</h2>
+ <div class="mbar" aria-hidden="true"><span>Arquivo</span><span>Exibir</span><span>Ajuda</span></div>
+ <div class="sunken" style="background:#fff;overflow:auto">
+  <table class="list" id="pikaTable"><thead><tr><th class="crown"></th><th>Nome</th><th>Jogo</th><th>Título</th></tr></thead><tbody></tbody></table>
+ </div>
+ <div class="status sunken" id="pikaStatus">Clique num nome pra coroar de novo.</div>
+</article>
+
+<article data-app="fuuu" data-title="FUUUU.exe" data-label="FUUUU.exe" data-icon="😤" data-w="380" data-h="370">
+ <h2>FUUUU.exe — Assopra o estresse</h2>
+ <div class="fuuu-box" id="fuuuBox">
+  <p style="margin:0 0 4px">Deu ruim na partida? Segura o botão e assopra até a barra encher.</p>
+  <div class="fuuu-text" id="fuuuText">FU</div>
+  <div class="prog sunken" aria-hidden="true"><i id="meter"></i></div>
+  <button class="b98 big fuuu-btn" id="fuuuBtn" type="button">Segurar pra assoprar</button>
+ </div>
+ <div class="status sunken" id="fuuuMsg" aria-live="polite">Pronto.</div>
+</article>
+
+<article data-app="seletiva" data-title="Assistente da Seletiva" data-label="Seletiva.exe" data-icon="🧪" data-w="500" data-h="350">
+ <h2>Seletiva da Tropa</h2>
+ <div class="wiz"><div class="art" aria-hidden="true">🧪</div><div class="pane" id="wiz"><p>A seletiva é um quiz de brincadeira. A entrada de verdade acontece no Discord.</p></div></div>
+</article>
+
+<article data-app="galera" data-title="C:\Tropa\A galera" data-label="A galera" data-icon="👥" data-w="470" data-h="330">
+ <h2>A galera</h2>
+ <div class="folder sunken" id="galeraFolder"></div>
+ <div class="status sunken">6 objeto(s). Clique pra ver as propriedades.</div>
+</article>
+
+<article data-app="jogos" data-title="C:\Tropa\Jogos" data-label="Jogos" data-icon="🎮" data-w="480" data-h="330">
+ <h2>Jogos</h2>
+ <div class="folder sunken" id="jogosFolder"></div>
+ <div class="status sunken">Da reunião suspeita à final no último segundo.</div>
+</article>
+
+<article data-app="manifesto" data-title="Manifesto.txt - Bloco de notas" data-label="Manifesto.txt" data-icon="📜" data-w="470" data-h="370">
+ <h2>Manifesto</h2>
+ <div class="mbar" aria-hidden="true"><span>Arquivo</span><span>Editar</span><span>Ajuda</span></div>
+ <div class="note sunken">
+  <p><b>NÃO É SOBRE O QUE FALTA. É SOBRE O QUE SOBRA.</b></p>
+  <p>A Tropa nasceu com Renan, o Calvo (ou Capita), e cresceu com gente que transforma qualquer partida em história. A gente leva a diversão a sério — e o ego, bem menos.</p>
+  <p class="lei">“Na Tropa do Calvo, ninguém fica pra trás. No máximo, fica sem loot.”<br>— Lei número 1 da Tropa</p>
+ </div>
+</article>
+
+<article data-app="koba" data-title="koba.bmp - Visualizador de imagens" data-label="koba.bmp" data-icon="🐒" data-w="340" data-h="350">
+ <h2>Koba</h2>
+ <div class="viewer sunken"><div class="pic">🐒</div><p><b>Koba</b> — mascote oficial.<br>Nosso macaco de estimação. Respeitem a lenda.</p><button class="b98" type="button" id="soltaKoba">Soltar o Koba 🍌</button></div>
+</article>
+
+<article data-app="lixeira" data-title="Lixeira" data-label="Lixeira" data-icon="🗑️" data-w="420" data-h="270">
+ <h2>Lixeira</h2>
+ <div class="sunken" style="background:#fff">
+  <table class="list" id="trash"><thead><tr><th>Nome</th><th>Tamanho</th></tr></thead><tbody>
+   <tr data-trash="cabelo" tabindex="0"><td>📦 cabelo_do_capita.zip</td><td>0 KB</td></tr>
+   <tr data-trash="lag" tabindex="0"><td>⚙️ lag.exe</td><td>999 MB</td></tr>
+  </tbody></table>
+ </div>
+ <div class="status sunken">2 objeto(s). Clique pra tentar restaurar.</div>
+</article>
+
+</main>
+
+<script>
+const DISCORD='https://discord.gg/4CBxEFC8m';
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const MOBILE=()=>matchMedia('(max-width:700px)').matches;
+const $=s=>document.querySelector(s);
+const store={get:k=>{try{return +localStorage.getItem(k)||0}catch(e){return 0}},bump(k){const v=this.get(k)+1;try{localStorage.setItem(k,v)}catch(e){}return v}};
+const onActivate=(el,fn)=>{el.addEventListener('click',fn);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fn(e)}})};
+
+/* ===== Som (gerado no navegador; só toca depois de um clique) ===== */
+const soundBtn=$('#sound');let muted=false;try{muted=localStorage.getItem('tc-sound')==='off'}catch(e){}
+const paintSound=()=>{soundBtn.textContent=muted?'🔇':'🔊';soundBtn.setAttribute('aria-label',muted?'Ligar sons':'Desligar sons')};paintSound();
+soundBtn.addEventListener('click',()=>{muted=!muted;try{localStorage.setItem('tc-sound',muted?'off':'on')}catch(e){}paintSound();if(!muted)tone(660,990,.12)});
+let actx;function ac(){if(muted)return null;const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;actx=actx||new A();if(actx.state==='suspended')actx.resume();return actx}
+function tone(f1,f2,dur,type='sine',vol=.12,delay=0){const a=ac();if(!a)return;const t=a.currentTime+delay,o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(f2,t+dur);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g).connect(a.destination);o.start(t);o.stop(t+dur+.02)}
+const sfx={
+ open:()=>tone(880,1320,.06,'square',.04),
+ close:()=>tone(660,330,.07,'square',.04),
+ ding:()=>{tone(1046,1046,.18,'triangle',.1);tone(1568,1568,.28,'triangle',.08,.1)},
+ error:()=>{tone(220,220,.18,'square',.07);tone(165,165,.25,'square',.07,.16)},
+ chime:()=>[523,659,784,1047].forEach((f,i)=>tone(f,f,.35,'triangle',.08,i*.14)),
+ fanfare:()=>[523,659,784,1047].forEach((f,i)=>tone(f,f,.22,'triangle',.1,i*.11)),
+ whistle:()=>{tone(1500,2300,.16,'sine',.1);tone(2300,1700,.22,'sine',.09,.16)},
+ monkey:()=>{tone(900,1400,.09,'square',.05);tone(1000,1600,.09,'square',.05,.12)}
+};
+function startBlow(){const a=ac();if(!a)return null;const n=a.sampleRate*2,buf=a.createBuffer(1,n,a.sampleRate),d=buf.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;const src=a.createBufferSource();src.buffer=buf;src.loop=true;const f=a.createBiquadFilter();f.type='bandpass';f.frequency.value=700;f.Q.value=.8;const g=a.createGain();g.gain.setValueAtTime(0,a.currentTime);g.gain.linearRampToValueAtTime(.4,a.currentTime+.08);src.connect(f).connect(g).connect(a.destination);src.start();return{a,src,f,g}}
+function stopBlow(b){if(!b)return;const t=b.a.currentTime;b.g.gain.cancelScheduledValues(t);b.g.gain.setValueAtTime(b.g.gain.value,t);b.g.gain.linearRampToValueAtTime(0,t+.15);b.src.stop(t+.2)}
+
+/* ===== Efeitos ===== */
+function burst(x,y,n=24){if(RM)return;const cols=['#ff0','#f00','#0f0','#00f','#fff','#f0f'];for(let i=0;i<n;i++){const c=document.createElement('i');c.className='confetti';c.style.left=x+'px';c.style.top=y+'px';c.style.background=cols[i%cols.length];document.body.appendChild(c);const ang=Math.random()*Math.PI*2,sp=60+Math.random()*160;c.animate([{transform:'translate(0,0)',opacity:1},{transform:`translate(${Math.cos(ang)*sp}px,${Math.sin(ang)*sp+140}px)`,opacity:0}],{duration:900+Math.random()*500,easing:'cubic-bezier(.2,.7,.4,1)'}).onfinish=()=>c.remove()}}
+function pop(text,x,y){const el=document.createElement('div');el.className='pop';el.textContent=text;el.style.left=x+'px';el.style.top=y+'px';document.body.appendChild(el);el.animate(RM?[{opacity:1},{opacity:0}]:[{transform:'translateY(0) scale(.5)',opacity:0},{transform:'translateY(-24px) scale(1.15)',opacity:1,offset:.25},{transform:'translateY(-80px) scale(1)',opacity:0}],{duration:1300,easing:'ease-out'}).onfinish=()=>el.remove()}
+const center=el=>{const r=el.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]};
+
+/* ===== Gerenciador de janelas ===== */
+const desk=$('#desk'),tasks=$('#tasks'),holder=$('#programas');
+const apps={};document.querySelectorAll('#programas>article').forEach(a=>{apps[a.dataset.app]={el:a,title:a.dataset.title,label:a.dataset.label,icon:a.dataset.icon,w:+a.dataset.w,h:+a.dataset.h}});
+const wins=new Map();let z=10,cascade=0,uid=0;
+const topWin=()=>[...wins.values()].filter(r=>!r.win.classList.contains('min')).sort((a,b)=>b.win.style.zIndex-a.win.style.zIndex)[0];
+function makeWin({id,title,icon,w,h,body,dialog,opener}){
+ const win=document.createElement('section');win.className='win raised';win.tabIndex=-1;win.setAttribute('role',dialog?'alertdialog':'region');
+ const tid='wt'+(++uid);win.setAttribute('aria-labelledby',tid);
+ win.innerHTML=`<div class="tbar"><span class="ti" aria-hidden="true"></span><span class="tt" id="${tid}"></span>${dialog?'':'<button class="tbtn mn" type="button" aria-label="Minimizar">_</button><button class="tbtn mx" type="button" aria-label="Maximizar">□</button>'}<button class="tbtn x" type="button" aria-label="Fechar">✕</button></div><div class="wbody"></div>`;
+ win.querySelector('.ti').textContent=icon;win.querySelector('.tt').textContent=title;
+ win.querySelector('.wbody').appendChild(body);
+ const dw=desk.clientWidth,dh=desk.clientHeight;w=Math.min(w,dw-16);h=Math.min(h,dh-16);
+ win.style.width=w+'px';win.style.height=h+'px';
+ const off=(cascade++%6)*26;
+ win.style.left=Math.max(8,Math.min(dw-w-8,dialog?(dw-w)/2:120+off))+'px';
+ win.style.top=Math.max(8,Math.min(dh-h-8,dialog?(dh-h)/2:24+off))+'px';
+ desk.appendChild(win);
+ const rec={id,win,title,icon,dialog,opener:opener||document.activeElement};
+ if(!dialog){const t=document.createElement('button');t.type='button';t.className='b98 task';t.innerHTML='<b aria-hidden="true"></b><span></span>';t.querySelector('b').textContent=icon;t.querySelector('span').textContent=title.split(' - ')[0].split('\\').pop();t.addEventListener('click',()=>{if(win.classList.contains('min')||!win.classList.contains('active'))focusWin(rec);else minimize(rec)});tasks.appendChild(t);rec.task=t}
+ win.addEventListener('pointerdown',()=>focusWin(rec,false));
+ win.querySelector('.x').addEventListener('click',()=>closeWin(rec));
+ win.querySelector('.mn')?.addEventListener('click',()=>minimize(rec));
+ win.querySelector('.mx')?.addEventListener('click',()=>win.classList.toggle('max'));
+ win.querySelector('.tbar').addEventListener('dblclick',e=>{if(!dialog&&!e.target.closest('button'))win.classList.toggle('max')});
+ drag(win,win.querySelector('.tbar'));
+ wins.set(id,rec);focusWin(rec);sfx.open();return rec}
+function focusWin(rec,moveFocus=true){wins.forEach(r=>{r.win.classList.remove('active');r.task?.classList.remove('on')});rec.win.classList.remove('min');rec.win.classList.add('active');rec.win.style.zIndex=++z;rec.task?.classList.add('on');if(moveFocus&&!rec.win.contains(document.activeElement))rec.win.focus({preventScroll:true})}
+function minimize(rec){rec.win.classList.add('min');rec.win.classList.remove('active');rec.task?.classList.remove('on');const t=topWin();if(t)focusWin(t);else rec.task?.focus()}
+function closeWin(rec){if(rec.id==='seletiva'){step=-1;answers=[];renderWiz()}const app=apps[rec.id];if(app)holder.appendChild(app.el);rec.win.remove();rec.task?.remove();wins.delete(rec.id);sfx.close();const t=topWin();if(t)focusWin(t,false);if(rec.opener&&document.contains(rec.opener))rec.opener.focus({preventScroll:true});else if(t)t.win.focus({preventScroll:true})}
+function openApp(id){const app=apps[id];if(!app)return;closeMenu();const ex=wins.get(id);if(ex){focusWin(ex);return ex}return makeWin({id,title:app.title,icon:app.icon,w:app.w,h:app.h,body:app.el})}
+function drag(win,handle){handle.addEventListener('pointerdown',e=>{if(e.button!==0||e.target.closest('button')||MOBILE()||win.classList.contains('max'))return;e.preventDefault();handle.setPointerCapture(e.pointerId);const sx=e.clientX-win.offsetLeft,sy=e.clientY-win.offsetTop;const mv=ev=>{win.style.left=Math.max(-win.offsetWidth+80,Math.min(desk.clientWidth-80,ev.clientX-sx))+'px';win.style.top=Math.max(0,Math.min(desk.clientHeight-30,ev.clientY-sy))+'px'};const up=()=>{handle.removeEventListener('pointermove',mv);handle.removeEventListener('pointerup',up);handle.removeEventListener('pointercancel',up)};handle.addEventListener('pointermove',mv);handle.addEventListener('pointerup',up);handle.addEventListener('pointercancel',up)})}
+let msgN=0;
+function msgbox(title,icon,html,buttons=[['OK']]){const body=document.createElement('div');body.innerHTML='<div class="msg"><div class="mi" aria-hidden="true"></div><div class="mt"></div></div><div class="msg-actions"></div>';body.querySelector('.mi').textContent=icon;body.querySelector('.mt').innerHTML=html;const rec=makeWin({id:'msg'+(++msgN),title,icon,w:330,h:170,body,dialog:true});rec.win.style.height='auto';rec.win.style.top=Math.max(8,(desk.clientHeight-rec.win.offsetHeight)/2)+'px';buttons.forEach(([label,fn],i)=>{const b=document.createElement('button');b.type='button';b.className='b98';b.textContent=label;b.addEventListener('click',()=>{closeWin(rec);fn?.()});body.querySelector('.msg-actions').appendChild(b);if(i===0)b.focus()});return rec}
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(menu.classList.contains('open')){closeMenu();startBtn.focus();return}const a=[...wins.values()].find(r=>r.win.classList.contains('active'));if(a)closeWin(a)});
+document.addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o)openApp(o.dataset.open)});
+
+/* Ícones da área de trabalho */
+const iconsEl=$('#icons');
+function iconBtn(icon,label,onOpen,tag='button'){const b=document.createElement(tag);b.className='icon';if(tag==='button')b.type='button';b.innerHTML='<span class="g" aria-hidden="true"></span><span class="l"></span>';b.querySelector('.g').textContent=icon;b.querySelector('.l').textContent=label;if(onOpen)b.addEventListener('click',onOpen);return b}
+['leiame','maispika','fuuu','seletiva','galera','jogos','manifesto','koba','discord','lixeira'].forEach(id=>{if(id==='discord'){const a=iconBtn('💬','Discord.lnk',null,'a');a.href=DISCORD;a.target='_blank';a.rel='noreferrer';iconsEl.appendChild(a);return}const app=apps[id];iconsEl.appendChild(iconBtn(app.icon,app.label,()=>openApp(id)))});
+
+/* Menu Iniciar */
+const menu=$('#startMenu'),startBtn=$('#startBtn'),startList=$('#startList');
+['leiame','maispika','fuuu','seletiva','galera','jogos','manifesto','koba'].forEach(id=>{const li=document.createElement('li');const b=document.createElement('button');b.type='button';b.innerHTML='<span class="g" aria-hidden="true"></span><span></span>';b.querySelector('.g').textContent=apps[id].icon;b.lastChild.textContent=apps[id].label;b.addEventListener('click',()=>openApp(id));li.appendChild(b);startList.appendChild(li)});
+startList.insertAdjacentHTML('beforeend',`<li><a href="${DISCORD}" target="_blank" rel="noreferrer"><span class="g" aria-hidden="true">💬</span>Discord da Tropa</a></li><li><hr></li><li><button type="button" id="shutdown"><span class="g" aria-hidden="true">⏻</span>Desligar...</button></li>`);
+function closeMenu(){menu.classList.remove('open');startBtn.classList.remove('on');startBtn.setAttribute('aria-expanded','false')}
+startBtn.addEventListener('click',()=>{const o=!menu.classList.contains('open');menu.classList.toggle('open',o);startBtn.classList.toggle('on',o);startBtn.setAttribute('aria-expanded',o);if(o){sfx.open();menu.querySelector('button,a').focus()}});
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('#startMenu,#startBtn'))closeMenu()});
+$('#shutdown').addEventListener('click',()=>{closeMenu();msgbox('Desligar o TropaOS','⏻','Tem certeza que quer sair da call?',[['Sim',()=>{$('#off').classList.add('on');sfx.close()}],['Não']])});
+$('#off').addEventListener('click',()=>{$('#off').classList.remove('on');sfx.chime()});
+
+/* Relógio */
+const clock=$('#clock');const tick=()=>{clock.textContent=new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})};tick();setInterval(tick,15000);
+
+/* ===== Mais pika: adicione aqui {jogo, nome} ===== */
+const MAIS_PIKA=[
+{jogo:'FIFA',nome:'Capita'},
+{jogo:'Free Fire',nome:'Tabal'},
+{jogo:'100 pra cada',nome:'GBZIN'},
+{jogo:'Among Us',nome:'Capita'},
+{jogo:'Nem fudendo',nome:'Ryan Sérgio'},
+{jogo:'Clash Royale',nome:'LC (Caçador)'},
+{jogo:'Alfabeto',nome:'Capita'},
+{jogo:'Stop',nome:'Escurin'},
+];
+const pikaBody=$('#pikaTable tbody'),pikaStatus=$('#pikaStatus');
+MAIS_PIKA.forEach(({jogo,nome})=>{const tr=document.createElement('tr');tr.tabIndex=0;tr.innerHTML='<td class="crown">👑</td><td></td><td></td><td>O mais pika</td>';tr.children[1].textContent=nome;tr.children[2].textContent=jogo;onActivate(tr,()=>{pikaBody.querySelectorAll('tr').forEach(r=>r.classList.remove('sel'));tr.classList.add('sel');const[x,y]=center(tr.children[0]);burst(x,y,26);pop('O MAIS PIKA!',x+70,y-10);sfx.fanfare();pikaStatus.textContent=`${nome} coroado o mais pika de ${jogo}.`});pikaBody.appendChild(tr)});
+
+/* ===== A galera ===== */
+const GALERA=[
+{icon:'👨‍🦲',nome:'Renan, o Calvo',cargo:'Fundador · Capita',desc:'Organiza a tropa e puxa a fila.'},
+{icon:'🧔',nome:'Gabriel Zanin, o Represa',cargo:'Organizador',desc:'Uma das vozes que mantém a comunidade em movimento.'},
+{icon:'🧑',nome:'Ryan, o Escurin',cargo:'Organizador',desc:'Membro prodígio e parte da organização.'},
+{icon:'👨‍🦲',nome:'Andrey',cargo:'Primo calvo',desc:'O parentesco capilar já vem de família.'},
+{icon:'🐒',nome:'Koba',cargo:'Mascote oficial',desc:'Nosso macaco de estimação. Respeitem a lenda.'},
+{icon:'❓',nome:'Você?',cargo:'Vaga aberta',desc:'Tem lugar na call. Cola no Discord e entra pra lista.',vaga:true}];
+GALERA.forEach(p=>$('#galeraFolder').appendChild(iconBtn(p.icon,p.nome,()=>{const body=document.createElement('dl');body.className='props';body.innerHTML='<div class="big" aria-hidden="true"></div><div><b class="pn"></b></div><hr><dt>Cargo:</dt><dd class="pc"></dd><dt>Descrição:</dt><dd class="pd" style="font-weight:400"></dd><hr><div></div><div class="actions" style="margin:0;justify-content:flex-end"></div>';body.querySelector('.big').textContent=p.icon;body.querySelector('.pn').textContent=p.nome;body.querySelector('.pc').textContent=p.cargo;body.querySelector('.pd').textContent=p.desc;const act=body.querySelector('.actions');if(p.vaga)act.innerHTML=`<a class="b98" href="${DISCORD}" target="_blank" rel="noreferrer">Entrar no Discord</a>`;const rec=makeWin({id:'prop-'+p.nome,title:'Propriedades de '+p.nome.split(',')[0],icon:p.icon,w:350,h:260,body,dialog:true});const ok=document.createElement('button');ok.type='button';ok.className='b98';ok.textContent='OK';ok.addEventListener('click',()=>closeWin(rec));act.appendChild(ok);ok.focus()})));
+
+/* ===== Jogos ===== */
+const JOGOS=[['👾','Among Us'],['⚽','EA Sports FC / FIFA'],['🔥','Free Fire'],['👑','Clash Royale'],['💯','100 pra cada'],['🙅','Nem fudendo'],['🔤','Alfabeto'],['✋','Stop'],['➕','E muito mais']];
+const shouts=['OH JOGADAA!','OH JOGADAAA!!','FUUUUUU','QUE LANCE!'];let shoutI=0;
+JOGOS.forEach(([i,n])=>$('#jogosFolder').appendChild(iconBtn(i,n,e=>{const[x,y]=e.clientX?[e.clientX,e.clientY]:center(e.currentTarget);pop(shouts[shoutI++%shouts.length],x,y-10);burst(x,y,18);sfx.whistle()})));
+
+/* ===== Lixeira ===== */
+document.querySelectorAll('#trash tr[data-trash]').forEach(tr=>onActivate(tr,()=>{sfx.error();if(tr.dataset.trash==='cabelo')msgbox('Erro ao restaurar','❌','Não foi possível restaurar <b>cabelo_do_capita.zip</b>.<br>O arquivo não existe mais. Já era.');else msgbox('lag.exe','⚠️','O <b>lag.exe</b> não pode ser excluído.<br>Ele sempre volta na hora do pênalti.')}));
+
+/* ===== FUUUU.exe ===== */
+const fBtn=$('#fuuuBtn'),fText=$('#fuuuText'),fMeter=$('#meter'),fMsg=$('#fuuuMsg'),fBox=$('#fuuuBox');
+let level=0,holding=false,blow=null,last=0,raf=0,done=false;
+const idleMsg=()=>{const n=store.get('tc-fuuu');return n?`Estresse zerado ${n} ${n===1?'vez':'vezes'} neste PC.`:'Pronto.'};fMsg.textContent=idleMsg();
+function drawFuuu(){fMeter.style.width=(level*100)+'%';fText.textContent='FU'+'U'.repeat(Math.floor(level*14));if(blow)blow.f.frequency.value=700+level*1100}
+function loop(t){const dt=Math.min(.05,(t-last)/1000);last=t;if(holding){level=Math.min(1,level+dt*.45);if(level>=1){finishFuuu();return}}else level=Math.max(0,level-dt*.9);drawFuuu();if(holding||level>0)raf=requestAnimationFrame(loop);else raf=0}
+function startHold(e){if(e)e.preventDefault();if(holding)return;holding=true;done=false;fBtn.classList.add('on');fBtn.textContent='Assoprando…';if(!RM)fBox.classList.add('shake');fMsg.textContent='FUUUUUU…';blow=startBlow();if(!raf){last=performance.now();raf=requestAnimationFrame(loop)}}
+function endHold(){if(!holding)return;holding=false;fBtn.classList.remove('on');fBox.classList.remove('shake');fBtn.textContent='Segurar pra assoprar';stopBlow(blow);blow=null;if(!done&&level<1)fMsg.textContent='Assopro fraco. Segura até o fim!'}
+function finishFuuu(){done=true;level=1;drawFuuu();endHold();cancelAnimationFrame(raf);raf=0;store.bump('tc-fuuu');const[x,y]=center(fText);burst(x,y,36);sfx.chime();fMsg.textContent=idleMsg();msgbox('FUUUU.exe','✅','Estresse zerado com sucesso.<br>Pode voltar pra partida. 🧘');setTimeout(()=>{if(!holding){level=0;drawFuuu()}},1400)}
+fBtn.addEventListener('pointerdown',e=>{fBtn.setPointerCapture?.(e.pointerId);startHold(e)});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>fBtn.addEventListener(ev,endHold));
+fBtn.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat)startHold(e)});fBtn.addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter')endHold()});fBtn.addEventListener('blur',endHold);fBtn.addEventListener('contextmenu',e=>e.preventDefault());
+
+/* ===== Seletiva (assistente) ===== */
+const quiz=[{q:'O squad caiu. E agora?',a:[['Dou risada e chamo outra.',2],['Culpo o lag, o controle e Mercúrio.',1],['Saio sem falar nada.',0]]},{q:'Koba pegou teu loot. Qual a reação?',a:[['Respeito. Ele é a lenda.',2],['Negocio com banana.',1],['Denuncio o macaco.',0]]},{q:'Qual jogo abre a noite?',a:[['O que a call decidir.',2],['Among Us, pra começar desconfiando.',1],['Jogo solo, de fone, sem falar.',0]]}];
+const verdicts=[[5,'Compatibilidade lendária! A banca (e o Koba) aprovou você. 🐒'],[3,'Aprovado na repescagem. Você tem potencial de resenha.'],[0,'A banca quer revanche. A seletiva foi interrompida por uma reunião de emergência no Among Us.']];
+const wiz=$('#wiz');let step=-1,answers=[];
+function renderWiz(){
+ if(step<0){wiz.innerHTML='<h3>Bem-vindo ao Assistente da Seletiva</h3><p>Este assistente vai avaliar se você aguenta a call. São 3 etapas.</p><p><b>É só zoeira:</b> a entrada de verdade acontece no Discord.</p><div class="nav"><button class="b98" type="button" disabled>&lt; Voltar</button><button class="b98" type="button" data-go="1">Avançar &gt;</button></div>'}
+ else if(step<quiz.length){const s=quiz[step];wiz.innerHTML=`<h3>Etapa ${step+1} de ${quiz.length}</h3><p class="q"></p><div class="opts" role="radiogroup"></div><div class="nav"><button class="b98" type="button" data-go="-1">&lt; Voltar</button><button class="b98" type="button" data-go="1" ${answers[step]==null?'disabled':''}>${step===quiz.length-1?'Concluir':'Avançar &gt;'}</button></div>`;wiz.querySelector('.q').textContent=s.q;wiz.querySelector('.opts').setAttribute('aria-label',s.q);s.a.forEach(([t],i)=>{const l=document.createElement('label');l.innerHTML=`<input type="radio" name="q${step}" value="${i}"><span></span>`;l.querySelector('span').textContent=t;const inp=l.querySelector('input');if(answers[step]===i)inp.checked=true;inp.addEventListener('change',()=>{answers[step]=i;wiz.querySelector('[data-go="1"]').disabled=false});wiz.querySelector('.opts').appendChild(l)})}
+ else{const score=answers.reduce((s,a,i)=>s+quiz[i].a[a][1],0);wiz.innerHTML=`<h3>Resultado: ${score}/${quiz.length*2} pontos</h3><p class="v"></p><p class="tip">Relaxa: é só brincadeira. A entrada de verdade é no Discord.</p><div class="nav"><button class="b98" type="button" data-go="reset">Refazer</button><a class="b98" href="${DISCORD}" target="_blank" rel="noreferrer">Ir pro Discord</a></div>`;wiz.querySelector('.v').textContent=verdicts.find(([m])=>score>=m)[1];if(score>=5){const[x,y]=center(wiz);burst(x,y,30)}sfx.ding()}
+}
+wiz.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(!g||g.disabled)return;if(g.dataset.go==='reset'){step=-1;answers=[]}else step=Math.max(-1,step+(+g.dataset.go));renderWiz();(wiz.querySelector('input:checked')||wiz.querySelector('input')||wiz.querySelector('[data-go]:not([disabled])'))?.focus()});
+renderWiz();
+
+/* ===== Koba passeando ===== */
+const pet=$('#pet');let petAnim=null;
+function hidePet(){petAnim=null;pet.hidden=true;pet.tabIndex=-1;pet.classList.remove('walk')}
+function kobaWalk(){if(petAnim||document.hidden)return;pet.hidden=false;pet.tabIndex=0;pet.classList.add('walk');sfx.monkey();const W=desk.clientWidth,fromLeft=Math.random()<.5;pet.querySelector('span').style.transform=fromLeft?'scaleX(-1)':'';const a=fromLeft?0:W+100,b=fromLeft?W+100:0;petAnim=pet.animate([{transform:`translateX(${a}px)`},{transform:`translateX(${b}px)`}],{duration:RM?2500:9000,easing:'linear'});petAnim.onfinish=hidePet}
+pet.addEventListener('click',()=>{if(!petAnim)return;petAnim.cancel();hidePet();const n=store.bump('tc-loot');sfx.error();msgbox('koba.exe','🐒',n===1?'<b>koba.exe</b> roubou teu loot! 🍌<br>Respeita a lenda.':`<b>koba.exe</b> já roubou teu loot <b>${n}</b> vezes. 🍌<br>Ele não vai parar.`)});
+$('#soltaKoba').addEventListener('click',kobaWalk);
+(function schedule(first){setTimeout(()=>{kobaWalk();schedule(false)},first?14000:30000+Math.random()*25000)})(true);
+
+/* ===== Boot ===== */
+const boot=$('#boot'),bootText=$('#bootText');let bootDone=false;
+function startDesktop(){if(bootDone)return;bootDone=true;boot.classList.remove('on');openApp('leiame')}
+const seen=(()=>{try{return sessionStorage.getItem('tc-boot')}catch(e){return null}})();
+if(seen||RM)startDesktop();
+else{
+ try{sessionStorage.setItem('tc-boot','1')}catch(e){}
+ boot.classList.add('on');
+ const lines=['TropaOS BIOS v1.0 — (c) Tropa do Calvo','','Memória: 640 KB de resenha ..... <span class="ok">OK</span>','Detectando galera ............. <span class="ok">OK</span>','Verificando cabelo ............ <span class="no">NÃO ENCONTRADO</span>','Ignorando erro ................ <span class="ok">OK</span>','','Iniciando TropaOS 98...'];
+ let i=0;const add=()=>{if(bootDone)return;if(i<lines.length){bootText.insertAdjacentHTML('beforeend',lines[i++]+'<br>');setTimeout(add,230)}else setTimeout(startDesktop,600)};add();
+ const skip=()=>{sfx.chime();startDesktop()};boot.addEventListener('click',skip);addEventListener('keydown',function k(){removeEventListener('keydown',k);if(!bootDone)skip()});
+}
+</script>
+</body>
+</html>
